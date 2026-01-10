@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eldaem - Your Goal Achievement Partner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #5B47DB;
+      --primary-dark: #4935C7;
+      --secondary: #10b981;
+      --text-dark: #1a1a1a;
+      --text-gray: #666666;
+      --text-light: #999999;
+      --bg-light: #f8f9fa;
+      --border: #e5e7eb;
+      --white: #ffffff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* RTL Support */
+    [dir="rtl"] {
+      direction: rtl;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .lang-switcher {
+      display: flex;
+      background: var(--bg-light);
+      border-radius: 8px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      padding: 8px 16px;
+      border: none;
+      background: transparent;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 14px;
+    }
+
+    .lang-btn.active {
+      background: var(--white);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    }
+
+    .app-btn {
+      padding: 12px 24px;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+
+    .app-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .section {
+      margin-bottom: 100px;
+    }
+
+    .section-title {
+      font-size: 42px;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 16px;
+      color: var(--text-dark);
+    }
+
+    .section-subtitle {
+      font-size: 18px;
+      text-align: center;
+      color: var(--text-gray);
+      max-width: 700px;
+      margin: 0 auto 60px;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 60px 0;
+    }
+
+    .hero h1 {
+      font-size: 56px;
+      font-weight: 800;
+      margin-bottom: 24px;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: var(--text-gray);
+      margin-bottom: 40px;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Newsletter Form */
+    .newsletter-box {
+      max-width: 500px;
+      margin: 0 auto;
+      background: var(--bg-light);
+      padding: 32px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .newsletter-box h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .newsletter-box p {
+      color: var(--text-gray);
+      margin-bottom: 20px;
+      font-size: 15px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    input[type="email"],
+    input[type="tel"] {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      transition: border-color 0.2s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(91, 71, 219, 0.1);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    button:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Installation Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .step-card {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+
+    .step-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+    }
+
+    .step-number {
+      width: 48px;
+      height: 48px;
+      background: var(--primary);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 800;
+      margin: 0 auto 20px;
+    }
+
+    .step-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+
+    .step-card p {
+      color: var(--text-gray);
+      line-height: 1.7;
+    }
+
+    /* Device Screenshots */
+    .device-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      margin-top: 60px;
+    }
+
+    .device-card {
+      text-align: center;
+    }
+
+    .device-placeholder {
+      width: 100%;
+      aspect-ratio: 9/19.5;
+      background: linear-gradient(135deg, var(--bg-light) 0%, #e0e7ff 100%);
+      border-radius: 24px;
+      border: 8px solid var(--text-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .device-placeholder::before {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 24px;
+      background: var(--text-dark);
+      border-radius: 0 0 20px 20px;
+    }
+
+    .device-name {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--text-dark);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 32px;
+      margin-top: 40px;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: all 0.3s;
+    }
+
+    .feature-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+    }
+
+    .feature-icon {
+      font-size: 42px;
+      margin-bottom: 16px;
+    }
+
+    .feature-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+
+    .feature-card p {
+      color: var(--text-gray);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* Analytics Preview */
+    .analytics-preview {
+      background: linear-gradient(135deg, var(--primary) 0%, #764ba2 100%);
+      border-radius: 20px;
+      padding: 60px 40px;
+      color: var(--white);
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    .analytics-preview h3 {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .analytics-preview p {
+      font-size: 18px;
+      opacity: 0.95;
+      margin-bottom: 32px;
+    }
+
+    .analytics-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-top: 40px;
+    }
+
+    .analytics-item {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .analytics-item h4 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    /* FAQ Section */
+    .faq-grid {
+      max-width: 800px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+
+    .faq-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    .faq-item:hover {
+      border-color: var(--primary);
+    }
+
+    .faq-question {
+      padding: 20px 24px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+
+    .faq-question:hover {
+      color: var(--primary);
+    }
+
+    .faq-icon {
+      font-size: 20px;
+      transition: transform 0.3s;
+    }
+
+    .faq-item.active .faq-icon {
+      transform: rotate(180deg);
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 24px;
+      color: var(--text-gray);
+      line-height: 1.7;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 800px;
+      padding: 0 24px 20px 24px;
+    }
+
+    .pricing-table {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+      margin: 20px 0;
+      background: var(--bg-light);
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .price-tier {
+      background: var(--white);
+      padding: 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .price-tier h5 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    .price-tier .price {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .price-tier ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .price-tier li {
+      padding: 4px 0;
+      font-size: 14px;
+      color: var(--text-gray);
+    }
+
+    .price-tier li::before {
+      content: "✓ ";
+      color: var(--success);
+      font-weight: bold;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--bg-light);
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-gray);
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+
+      .section-title {
+        font-size: 32px;
+      }
+
+      .container {
+        padding: 60px 20px;
+      }
+
+      .device-grid,
+      .steps-grid,
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Hidden class for language switching */
+    .hidden {
+      display: none !important;
+    }
+
+    .msg {
+      margin-top: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <div class="logo">
+        <span data-en="Eldaem" data-ar="الدائم">Eldaem</span>
+      </div>
+      <div class="header-actions">
+        <div class="lang-switcher">
+          <button class="lang-btn active" onclick="switchLang('en')">EN</button>
+          <button class="lang-btn" onclick="switchLang('ar')">AR</button>
+        </div>
+        <a href="https://app.eldaem.com" class="app-btn">
+          <span data-en="Go to App →" data-ar="انتقل إلى التطبيق ←">Go to App →</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Section 1: Hero + Newsletter -->
+  <div class="container">
+    <section class="hero section">
+      <h1 data-en="Achieve Your Goals with Community Support" data-ar="حقق أهدافك بدعم المجتمع">
+        Achieve Your Goals with Community Support
+      </h1>
+      <p data-en="Join accountability groups, track your progress, and stay motivated with like-minded people committed to growth." data-ar="انضم إلى مجموعات المساءلة، وتتبع تقدمك، وابق متحفزًا مع أشخاص متشابهين ملتزمين بالنمو.">
+        Join accountability groups, track your progress, and stay motivated with like-minded people committed to growth.
+      </p>
+
+      <div class="newsletter-box">
+        <h3 data-en="Get Updates & Early Access" data-ar="احصل على التحديثات والوصول المبكر">Get Updates & Early Access</h3>
+        <p data-en="Subscribe to our newsletter for tips, updates, and exclusive features" data-ar="اشترك في نشرتنا الإخبارية للحصول على نصائح وتحديثات وميزات حصرية">
+          Subscribe to our newsletter for tips, updates, and exclusive features
+        </p>
+        <form id="newsletter-form">
+          <div class="form-group">
+            <label for="email" data-en="Email Address *" data-ar="عنوان البريد الإلكتروني *">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="whatsapp" data-en="WhatsApp (Optional)" data-ar="واتساب (اختياري)">WhatsApp (Optional)</label>
+            <input type="tel" id="whatsapp" name="whatsapp" placeholder="+1234567890" />
+          </div>
+          <button type="submit" data-en="Subscribe Now" data-ar="اشترك الآن">Subscribe Now</button>
+        </form>
+        <p id="newsletter-msg" class="msg" style="display:none;"></p>
+      </div>
+    </section>
+
+    <!-- Section 2: Installation Steps -->
+    <section class="section">
+      <h2 class="section-title" data-en="Get Started in 3 Easy Steps" data-ar="ابدأ في 3 خطوات سهلة">
+        Get Started in 3 Easy Steps
+      </h2>
+      <p class="section-subtitle" data-en="Install our Progressive Web App on any device - no app store needed!" data-ar="قم بتثبيت تطبيق الويب التقدمي على أي جهاز - لا حاجة لمتجر التطبيقات!">
+        Install our Progressive Web App on any device - no app store needed!
+      </p>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3 data-en="Install PWA" data-ar="تثبيت التطبيق">Install PWA</h3>
+          <p data-en="Visit app.eldaem.com in your browser. On Android, tap the menu and select 'Add to Home Screen'. On iPhone, tap the share button and select 'Add to Home Screen'." data-ar="قم بزيارة app.eldaem.com في متصفحك. على أندرويد، اضغط على القائمة واختر 'إضافة إلى الشاشة الرئيسية'. على آيفون، اضغط على زر المشاركة واختر 'إضافة إلى الشاشة الرئيسية'.">
+            Visit app.eldaem.com in your browser. On Android, tap the menu and select 'Add to Home Screen'. On iPhone, tap the share button and select 'Add to Home Screen'.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3 data-en="Allow Notifications" data-ar="السماح بالإشعارات">Allow Notifications</h3>
+          <p data-en="Enable push notifications to receive daily reminders for your check-ins, group updates, and encouragement from your accountability partners." data-ar="قم بتمكين إشعارات الدفع لتلقي تذكيرات يومية لتسجيلات الوصول وتحديثات المجموعة والتشجيع من شركاء المساءلة.">
+            Enable push notifications to receive daily reminders for your check-ins, group updates, and encouragement from your accountability partners.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3 data-en="Choose Language" data-ar="اختر اللغة">Choose Language</h3>
+          <p data-en="Select your preferred language (English or Arabic) from settings. The entire app interface will adapt to your choice with full RTL support." data-ar="اختر لغتك المفضلة (الإنجليزية أو العربية) من الإعدادات. سيتكيف واجهة التطبيق بالكامل مع اختيارك مع دعم كامل للكتابة من اليمين إلى اليسار.">
+            Select your preferred language (English or Arabic) from settings. The entire app interface will adapt to your choice with full RTL support.
+          </p>
+        </div>
+      </div>
+
+      <!-- Device Screenshots -->
+      <div class="device-grid">
+        <div class="device-card">
+          <div class="device-placeholder">
+            📱
+          </div>
+          <div class="device-name" data-en="Android Installation" data-ar="تثبيت أندرويد">Android Installation</div>
+        </div>
+        <div class="device-card">
+          <div class="device-placeholder">
+            📱
+          </div>
+          <div class="device-name" data-en="iPhone Installation" data-ar="تثبيت آيفون">iPhone Installation</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: How it Works - Goals -->
+    <section class="section">
+      <h2 class="section-title" data-en="Track Your Goals & Stay Accountable" data-ar="تتبع أهدافك وابق مسؤولاً">
+        Track Your Goals & Stay Accountable
+      </h2>
+      <p class="section-subtitle" data-en="Join groups, vote daily, reflect on your journey, and support others" data-ar="انضم إلى المجموعات، صوت يوميًا، تأمل في رحلتك، وادعم الآخرين">
+        Join groups, vote daily, reflect on your journey, and support others
+      </p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">👥</div>
+          <h3 data-en="Join Important Groups" data-ar="انضم إلى مجموعات مهمة">Join Important Groups</h3>
+          <p data-en="Browse and join accountability groups focused on goals that matter to you - fitness, learning, habits, creativity, and more. Each group provides a supportive community working toward similar objectives." data-ar="تصفح وانضم إلى مجموعات المساءلة التي تركز على الأهداف المهمة بالنسبة لك - اللياقة البدنية، والتعلم، والعادات، والإبداع، وغير ذلك. توفر كل مجموعة مجتمعًا داعمًا يعمل نحو أهداف مماثلة.">
+            Browse and join accountability groups focused on goals that matter to you - fitness, learning, habits, creativity, and more. Each group provides a supportive community working toward similar objectives.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">✅</div>
+          <h3 data-en="Vote & Add Reflection" data-ar="صوت وأضف تأملًا">Vote & Add Reflection</h3>
+          <p data-en="Check in daily with a simple yes/no vote. Unique feature: You can vote for up to 2 days in the past if you missed a day! Add optional reflections to track what worked, challenges faced, and lessons learned." data-ar="سجل دخولك يوميًا بتصويت بسيط نعم/لا. ميزة فريدة: يمكنك التصويت لمدة تصل إلى يومين في الماضي إذا فاتك يوم! أضف تأملات اختيارية لتتبع ما نجح والتحديات التي واجهتها والدروس المستفادة.">
+            Check in daily with a simple yes/no vote. Unique feature: You can vote for up to 2 days in the past if you missed a day! Add optional reflections to track what worked, challenges faced, and lessons learned.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">💬</div>
+          <h3 data-en="Interact with Others" data-ar="تفاعل مع الآخرين">Interact with Others</h3>
+          <p data-en="React to group members' check-ins with encouragement. View the community feed to see everyone's progress. Give and receive support that keeps motivation high throughout your journey." data-ar="تفاعل مع تسجيلات دخول أعضاء المجموعة بالتشجيع. اعرض موجز المجتمع لترى تقدم الجميع. قدم واستقبل الدعم الذي يبقي التحفيز عاليًا طوال رحلتك.">
+            React to group members' check-ins with encouragement. View the community feed to see everyone's progress. Give and receive support that keeps motivation high throughout your journey.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">❓</div>
+          <h3 data-en="Question Page (Venting)" data-ar="صفحة الأسئلة (التنفيس)">Question Page (Venting)</h3>
+          <p data-en="Need to share struggles or ask for advice? Use the venting/question page to openly discuss challenges, ask questions, and get support from the community in a judgment-free space." data-ar="هل تحتاج لمشاركة الصعوبات أو طلب النصيحة؟ استخدم صفحة التنفيس/الأسئلة لمناقشة التحديات بصراحة، وطرح الأسئلة، والحصول على الدعم من المجتمع في مساحة خالية من الأحكام.">
+            Need to share struggles or ask for advice? Use the venting/question page to openly discuss challenges, ask questions, and get support from the community in a judgment-free space.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Analysis Section -->
+    <section class="section">
+      <h2 class="section-title" data-en="Powerful Analytics Dashboard" data-ar="لوحة تحليلات قوية">
+        Powerful Analytics Dashboard
+      </h2>
+      <p class="section-subtitle" data-en="Track your progress with detailed insights and visualizations" data-ar="تتبع تقدمك برؤى وتصورات مفصلة">
+        Track your progress with detailed insights and visualizations
+      </p>
+
+      <div class="analytics-preview">
+        <h3 data-en="📊 Visualize Your Journey" data-ar="📊 تصور رحلتك">📊 Visualize Your Journey</h3>
+        <p data-en="Get comprehensive analytics to understand your patterns, celebrate wins, and identify areas for improvement" data-ar="احصل على تحليلات شاملة لفهم أنماطك، والاحتفال بالنجاحات، وتحديد مجالات التحسين">
+          Get comprehensive analytics to understand your patterns, celebrate wins, and identify areas for improvement
+        </p>
+
+        <div class="analytics-features">
+          <div class="analytics-item">
+            <h4 data-en="Main History" data-ar="التاريخ الرئيسي">Main History</h4>
+            <p data-en="Overall progress across all your goals with calendar view, streak counters, and success rates" data-ar="التقدم العام عبر جميع أهدافك مع عرض التقويم وعدادات السلاسل ومعدلات النجاح">
+              Overall progress across all your goals with calendar view, streak counters, and success rates
+            </p>
+          </div>
+
+          <div class="analytics-item">
+            <h4 data-en="Each Goal History" data-ar="تاريخ كل هدف">Each Goal History</h4>
+            <p data-en="Detailed analytics per goal showing daily votes, reflections timeline, and progress trends" data-ar="تحليلات مفصلة لكل هدف تظهر الأصوات اليومية والجدول الزمني للتأملات واتجاهات التقدم">
+              Detailed analytics per goal showing daily votes, reflections timeline, and progress trends
+            </p>
+          </div>
+
+          <div class="analytics-item">
+            <h4 data-en="Streak Tracking" data-ar="تتبع السلسلة">Streak Tracking</h4>
+            <p data-en="Monitor your consistency with current streak, longest streak, and completion percentage" data-ar="راقب اتساقك مع السلسلة الحالية وأطول سلسلة ونسبة الإنجاز">
+              Monitor your consistency with current streak, longest streak, and completion percentage
+            </p>
+          </div>
+
+          <div class="analytics-item">
+            <h4 data-en="Community Stats" data-ar="إحصائيات المجتمع">Community Stats</h4>
+            <p data-en="Compare your progress with group averages and celebrate collective achievements" data-ar="قارن تقدمك مع متوسطات المجموعة واحتفل بالإنجازات الجماعية">
+              Compare your progress with group averages and celebrate collective achievements
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: FAQ -->
+    <section class="section">
+      <h2 class="section-title" data-en="Frequently Asked Questions" data-ar="الأسئلة الشائعة">
+        Frequently Asked Questions
+      </h2>
+      <p class="section-subtitle" data-en="Everything you need to know about Eldaem" data-ar="كل ما تحتاج معرفته عن الدائم">
+        Everything you need to know about Eldaem
+      </p>
+
+      <div class="faq-grid">
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span data-en="How does the cycle system work?" data-ar="كيف يعمل نظام الدورة؟">How does the cycle system work?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            <p data-en="Eldaem operates on a cycle-based system where each cycle represents a commitment period for your goal (typically 30 days). You join a cycle with your group, check in daily, and track your consistency throughout the cycle. At the end, you can review your performance and decide to join the next cycle. This structure creates clear milestones and renewal points that help maintain long-term motivation." data-ar="يعمل الدائم على نظام قائم على الدورات حيث تمثل كل دورة فترة التزام لهدفك (عادةً 30 يومًا). تنضم إلى دورة مع مجموعتك، وتسجل الدخول يوميًا، وتتبع اتساقك طوال الدورة. في النهاية، يمكنك مراجعة أدائك وتقرر الانضمام إلى الدورة التالية. يخلق هذا الهيكل معالم واضحة ونقاط تجديد تساعد في الحفاظ على التحفيز طويل الأمد.">
+              Eldaem operates on a cycle-based system where each cycle represents a commitment period for your goal (typically 30 days). You join a cycle with your group, check in daily, and track your consistency throughout the cycle. At the end, you can review your performance and decide to join the next cycle. This structure creates clear milestones and renewal points that help maintain long-term motivation.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span data-en="What are the pricing options?" data-ar="ما هي خيارات التسعير؟">What are the pricing options?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            <div class="pricing-table">
+              <div class="price-tier">
+                <h5 data-en="Free Plan" data-ar="الخطة المجانية">Free Plan</h5>
+                <div class="price" data-en="$0/month" data-ar="٠ دولار/شهر">$0/month</div>
+                <ul>
+                  <li data-en="Join public groups" data-ar="انضم إلى المجموعات العامة">Join public groups</li>
+                  <li data-en="Daily check-ins" data-ar="تسجيلات الدخول اليومية">Daily check-ins</li>
+                  <li data-en="Basic analytics" data-ar="تحليلات أساسية">Basic analytics</li>
+                  <li data-en="Community features" data-ar="ميزات المجتمع">Community features</li>
+                </ul>
+              </div>
+
+              <div class="price-tier">
+                <h5 data-en="Pro Plan" data-ar="الخطة الاحترافية">Pro Plan</h5>
+                <div class="price" data-en="$5/month" data-ar="٥ دولار/شهر">$5/month</div>
+                <ul>
+                  <li data-en="Everything in Free" data-ar="كل شيء في المجاني">Everything in Free</li>
+                  <li data-en="Create private groups" data-ar="إنشاء مجموعات خاصة">Create private groups</li>
+                  <li data-en="Advanced analytics" data-ar="تحليلات متقدمة">Advanced analytics</li>
+                  <li data-en="Custom reminders" data-ar="تذكيرات مخصصة">Custom reminders</li>
+                  <li data-en="Export data" data-ar="تصدير البيانات">Export data</li>
+                </ul>
+              </div>
+
+              <div class="price-tier">
+                <h5 data-en="Premium Plan" data-ar="الخطة المميزة">Premium Plan</h5>
+                <div class="price" data-en="$10/month" data-ar="١٠ دولار/شهر">$10/month</div>
+                <ul>
+                  <li data-en="Everything in Pro" data-ar="كل شيء في الاحترافية">Everything in Pro</li>
+                  <li data-en="Unlimited private groups" data-ar="مجموعات خاصة غير محدودة">Unlimited private groups</li>
+                  <li data-en="Priority support" data-ar="دعم ذو أولوية">Priority support</li>
+                  <li data-en="AI insights" data-ar="رؤى الذكاء الاصطناعي">AI insights</li>
+                  <li data-en="Early access features" data-ar="ميزات الوصول المبكر">Early access features</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span data-en="Can I really vote for past days?" data-ar="هل يمكنني حقًا التصويت للأيام الماضية؟">Can I really vote for past days?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            <p data-en="Yes! One of Eldaem's unique features is the ability to vote for up to 2 days in the past. We understand that life happens - you might forget to check in, lose internet access, or simply need flexibility. This feature helps you maintain honest tracking without the pressure of losing your streak due to circumstances beyond your control. However, we encourage same-day check-ins for the best accountability experience." data-ar="نعم! واحدة من ميزات الدائم الفريدة هي القدرة على التصويت لمدة تصل إلى يومين في الماضي. نحن نفهم أن الحياة تحدث - قد تنسى تسجيل الدخول، أو تفقد الوصول إلى الإنترنت، أو ببساطة تحتاج إلى مرونة. تساعدك هذه الميزة في الحفاظ على تتبع صادق دون ضغط فقدان سلسلتك بسبب ظروف خارجة عن إرادتك. ومع ذلك، نشجع تسجيلات الدخول في نفس اليوم للحصول على أفضل تجربة مساءلة.">
+              Yes! One of Eldaem's unique features is the ability to vote for up to 2 days in the past. We understand that life happens - you might forget to check in, lose internet access, or simply need flexibility. This feature helps you maintain honest tracking without the pressure of losing your streak due to circumstances beyond your control. However, we encourage same-day check-ins for the best accountability experience.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span data-en="How do I send complaints or suggestions?" data-ar="كيف أرسل الشكاوى أو الاقتراحات؟">How do I send complaints or suggestions?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            <p data-en="We value your feedback! You can send complaints, suggestions, or any questions to our support team at:" data-ar="نحن نقدر ملاحظاتك! يمكنك إرسال الشكاوى أو الاقتراحات أو أي أسئلة إلى فريق الدعم لدينا على:">
+              We value your feedback! You can send complaints, suggestions, or any questions to our support team at:
+            </p>
+            <p style="margin-top: 12px;"><strong>📧 <a href="mailto:support@eldaem.com">support@eldaem.com</a></strong></p>
+            <p style="margin-top: 8px;" data-en="We typically respond within 24-48 hours. Premium users receive priority support with faster response times." data-ar="نرد عادةً في غضون ٢٤-٤٨ ساعة. يحصل المستخدمون المميزون على دعم ذي أولوية مع أوقات استجابة أسرع.">
+              We typically respond within 24-48 hours. Premium users receive priority support with faster response times.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span data-en="Is the app available in both English and Arabic?" data-ar="هل التطبيق متاح بكل من الإنجليزية والعربية؟">Is the app available in both English and Arabic?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            <p data-en="Absolutely! Eldaem is fully bilingual with complete support for both English and Arabic. The app automatically adapts its layout for RTL (right-to-left) text when Arabic is selected, ensuring a native experience for Arabic speakers. You can switch languages anytime from the settings menu." data-ar="بالتأكيد! الدائم ثنائي اللغة بالكامل مع دعم كامل للغتين الإنجليزية والعربية. يتكيف التطبيق تلقائيًا مع تخطيط الكتابة من اليمين إلى اليسار عند اختيار العربية، مما يضمن تجربة أصلية للمتحدثين بالعربية. يمكنك تبديل اللغات في أي وقت من قائمة الإعدادات.">
+              Absolutely! Eldaem is fully bilingual with complete support for both English and Arabic. The app automatically adapts its layout for RTL (right-to-left) text when Arabic is selected, ensuring a native experience for Arabic speakers. You can switch languages anytime from the settings menu.
+            </p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span data-en="What makes Eldaem different from other habit trackers?" data-ar="ما الذي يجعل الدائم مختلفًا عن تطبيقات تتبع العادات الأخرى؟">What makes Eldaem different from other habit trackers?</span>
+            <span class="faq-icon">▼</span>
+          </div>
+          <div class="faq-answer">
+            <p data-en="Eldaem is built around community accountability, not solo tracking. While other apps focus on individual progress, we emphasize the power of social commitment and group support. Our unique features include retroactive voting (up to 2 days), cycle-based goal setting, venting/question pages for community support, and bilingual support. We believe goals are achieved faster and more consistently when you're accountable to real people, not just an app." data-ar="تم بناء الدائم حول مساءلة المجتمع، وليس التتبع الفردي. بينما تركز التطبيقات الأخرى على التقدم الفردي، نحن نؤكد على قوة الالتزام الاجتماعي ودعم المجموعة. تشمل ميزاتنا الفريدة التصويت بأثر رجعي (حتى يومين)، وتحديد الأهداف القائمة على الدورات، وصفحات التنفيس/الأسئلة لدعم المجتمع، والدعم ثنائي اللغة. نعتقد أن الأهداف تتحقق بشكل أسرع وأكثر اتساقًا عندما تكون مسؤولاً أمام أشخاص حقيقيين، وليس فقط تطبيق.">
+              Eldaem is built around community accountability, not solo tracking. While other apps focus on individual progress, we emphasize the power of social commitment and group support. Our unique features include retroactive voting (up to 2 days), cycle-based goal setting, venting/question pages for community support, and bilingual support. We believe goals are achieved faster and more consistently when you're accountable to real people, not just an app.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p data-en="© 2026 Eldaem - Your Accountability Partner | " data-ar="© ٢٠٢٦ الدائم - شريك المساءلة الخاص بك | ">
+      © 2026 Eldaem - Your Accountability Partner | 
+    </p>
+    <p style="margin-top: 8px;">
+      <a href="mailto:support@eldaem.com">support@eldaem.com</a> | 
+      <a href="https://app.eldaem.com" data-en="Go to App" data-ar="انتقل إلى التطبيق">Go to App</a>
+    </p>
+  </footer>
+
+  <!-- Firebase Integration -->
+  <script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js';
+    import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
+
+    // Firebase config
+    const firebaseConfig = {
+      apiKey: "AIzaSyDr2XSTmdtMA1LD8UEv39HVYuZTf8AAbHo",
+      authDomain: "timeisnow-b3923.firebaseapp.com",
+      projectId: "timeisnow-b3923",
+      storageBucket: "timeisnow-b3923.firebasestorage.app",
+      messagingSenderId: "85315532113",
+      appId: "1:85315532113:web:14339f7e6ebbc7177b4f70",
+      measurementId: "G-TBKYVW61SD"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Newsletter form
+    document.getElementById('newsletter-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = e.target.email.value.trim();
+      const whatsapp = e.target.whatsapp.value.trim();
+      const msg = document.getElementById('newsletter-msg');
+      msg.style.display = 'none';
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        msg.style.color = 'var(--error)';
+        msg.textContent = getCurrentLang() === 'en' ? 
+          'Please enter a valid email address.' : 
+          'الرجاء إدخال عنوان بريد إلكتروني صحيح.';
+        msg.style.display = 'block';
+        return;
+      }
+
+      try {
+        const data = { email, createdAt: serverTimestamp() };
+        if (whatsapp) data.whatsapp = whatsapp;
+
+        await addDoc(collection(db, 'newsletter'), data);
+        msg.style.color = 'var(--success)';
+        msg.textContent = getCurrentLang() === 'en' ?
+          '🎉 Thanks for subscribing!' :
+          '🎉 شكرًا لاشتراكك!';
+        msg.style.display = 'block';
+        e.target.reset();
+      } catch (err) {
+        console.error('Error:', err);
+        msg.style.color = 'var(--error)';
+        msg.textContent = getCurrentLang() === 'en' ?
+          'Failed to subscribe. Please try again.' :
+          'فشل الاشتراك. يرجى المحاولة مرة أخرى.';
+        msg.style.display = 'block';
+      }
+    });
+  </script>
+
+  <!-- Language Switching -->
+  <script>
+    let currentLang = 'en';
+
+    function getCurrentLang() {
+      return currentLang;
+    }
+
+    function switchLang(lang) {
+      currentLang = lang;
+      const html = document.documentElement;
+      
+      // Update active button
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.remove('active');
+      });
+      event.target.classList.add('active');
+
+      // Set direction
+      if (lang === 'ar') {
+        html.setAttribute('dir', 'rtl');
+        html.setAttribute('lang', 'ar');
+      } else {
+        html.setAttribute('dir', 'ltr');
+        html.setAttribute('lang', 'en');
+      }
+
+      // Update all text with data attributes
+      document.querySelectorAll('[data-en]').forEach(el => {
+        const text = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-ar');
+        if (text) {
+          el.textContent = text;
+        }
+      });
+    }
+
+    // FAQ toggle
+    function toggleFaq(element) {
+      const faqItem = element.parentElement;
+      const wasActive = faqItem.classList.contains('active');
+      
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      
+      if (!wasActive) {
+        faqItem.classList.add('active');
+      }
+    }
+  </script>
+
+</body>
+</html>
