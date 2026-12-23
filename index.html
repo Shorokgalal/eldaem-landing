@@ -1,899 +1,344 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eldaem – Achieve Your Goals with Like-Minded People</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Join the Al-Daem waiting list and build steady habits with a supportive community.">
+  <title>Al-Daem | Waiting list</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600&family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      color-scheme: light;
+      --ink: #1b1d45;
+      --soft: #5a5d80;
+      --main: #5d62f1;
+      --deep: #363aae;
+      --line: #e0e2f2;
+      --panel: #f3f4ff;
+    }
+
     * {
-      margin: 0;
-      padding: 0;
       box-sizing: border-box;
     }
 
-    :root {
-      --primary: #5B47DB;
-      --primary-dark: #4935C7;
-      --text-dark: #1a1a1a;
-      --text-gray: #666666;
-      --text-light: #999999;
-      --bg-light: #FAFAFA;
-      --border: #E5E5E5;
-      --white: #ffffff;
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
       margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--white);
-      color: var(--text-dark);
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
+      background: linear-gradient(#d6dffc, #b9b6f9 20rem, #fff 40rem) no-repeat #fff;
+      color: var(--ink);
+      font: 1.08rem/1.8 Tajawal, sans-serif;
     }
 
-    /* Header */
-    header {
-      padding: 24px 48px;
+    main {
+      max-width: 40rem;
+      margin: auto;
+      padding: 1.25rem 1.25rem 4rem;
+      text-align: center;
+    }
+
+    .topline {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
+      gap: 1rem;
     }
 
-    .logo {
-      font-size: 24px;
-      font-weight: 700;
-      color: var(--text-dark);
+    h1,
+    h2,
+    .brand {
+      font-family: "Reem Kufi", Tajawal, sans-serif;
+      line-height: 1.4;
     }
 
-    .header-cta {
-      padding: 12px 24px;
-      background: var(--primary);
-      color: var(--white);
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 600;
-      transition: all 0.2s;
+    .brand {
+      color: var(--deep);
+      font-size: 1.5rem;
     }
 
-    .header-cta:hover {
-      background: var(--primary-dark);
+    .language-switch {
+      display: inline-flex;
+      gap: .25rem;
+      padding: .25rem;
+      border: 1px solid #ffffffa6;
+      border-radius: 99px;
+      background: #ffffffa6;
     }
 
-    /* Hero Section */
-    .hero {
-      padding: 80px 48px;
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: center;
+    .language-switch button {
+      width: auto;
+      padding: .25rem .75rem;
+      border: 0;
+      border-radius: 99px;
+      background: transparent;
+      color: var(--soft);
+      font-size: .9rem;
+      cursor: pointer;
     }
 
-    .hero-content h1 {
-      font-size: 48px;
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 24px;
-      color: var(--text-dark);
+    .language-switch button[aria-pressed="true"] {
+      background: var(--main);
+      color: #fff;
     }
 
-    .hero-content p {
-      font-size: 18px;
-      line-height: 1.7;
-      color: var(--text-gray);
-      margin-bottom: 32px;
+    h1 {
+      margin: 1.5rem 0 .5rem;
+      font-size: clamp(2.2rem, 9vw, 3.6rem);
     }
 
-    .cta-button {
+    h2 {
+      margin: 3.5rem 0 1rem;
+    }
+
+    p {
+      color: var(--soft);
+    }
+
+    .badge {
       display: inline-block;
-      padding: 16px 32px;
-      background: var(--primary);
-      color: var(--white);
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 16px;
-      font-weight: 600;
-      transition: all 0.2s;
-    }
-
-    .cta-button:hover {
-      background: var(--primary-dark);
-    }
-
-    /* Form Card */
-    .form-card {
-      background: var(--bg-light);
-      padding: 32px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .form-card h3 {
-      font-size: 20px;
-      font-weight: 600;
-      margin-bottom: 8px;
-      color: var(--text-dark);
-    }
-
-    .form-card > p {
-      font-size: 14px;
-      color: var(--text-gray);
-      margin-bottom: 24px;
-    }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 14px;
-      font-weight: 500;
-      margin-bottom: 8px;
-      color: var(--text-dark);
-    }
-
-    .optional {
-      font-weight: 400;
-      color: var(--text-light);
-    }
-
-    input[type="email"],
-    input[type="tel"] {
-      width: 100%;
-      padding: 12px 16px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 15px;
-      font-family: inherit;
-      transition: border-color 0.2s;
-    }
-
-    input:focus {
-      outline: none;
-      border-color: var(--primary);
-    }
-
-    button {
-      width: 100%;
-      padding: 14px;
-      background: var(--primary);
-      color: var(--white);
-      border: none;
-      border-radius: 8px;
-      font-size: 16px;
-      font-weight: 600;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.2s;
-    }
-
-    button:hover {
-      background: var(--primary-dark);
-    }
-
-    #newsletter-msg {
-      margin-top: 12px;
-      font-size: 14px;
-      font-weight: 500;
-      text-align: center;
-    }
-
-    /* Section Container */
-    .section {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 80px 48px;
-    }
-
-    .section-header {
-      text-align: center;
-      margin-bottom: 64px;
-    }
-
-    .section-header h2 {
-      font-size: 36px;
+      margin-top: 1rem;
+      padding: .2rem 1rem;
+      border-radius: 99px;
+      background: #fff;
+      color: var(--deep);
       font-weight: 700;
-      margin-bottom: 16px;
-      color: var(--text-dark);
     }
 
-    .section-header p {
-      font-size: 18px;
-      color: var(--text-gray);
-    }
-
-    /* Carousel - How it Works */
-    .carousel-wrapper {
-      position: relative;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-
-    .carousel-container {
-      overflow: hidden;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--white);
-    }
-
-    .carousel-step {
-      display: none;
-      padding: 64px 48px;
-    }
-
-    .carousel-step.active {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: center;
-    }
-
-    .step-content h3 {
-      font-size: 28px;
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .5rem;
+      margin: 0 0 1.5rem;
       font-weight: 700;
-      margin-bottom: 16px;
-      color: var(--text-dark);
     }
 
-    .step-content p {
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--text-gray);
+    .chips span {
+      padding: .2rem 1rem;
+      border-radius: 99px;
     }
 
-    .step-image {
-      width: 100%;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-    }
-
-    .step-image-placeholder {
-      width: 100%;
-      aspect-ratio: 3/4;
-      background: var(--bg-light);
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 48px;
-      color: var(--text-light);
-    }
-
-    /* Carousel Navigation */
-    .carousel-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 10;
-    }
-
-    .carousel-nav.prev {
-      left: -24px;
-    }
-
-    .carousel-nav.next {
-      right: -24px;
-    }
-
-    .carousel-nav button {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--white);
-      border: 1px solid var(--border);
-      color: var(--text-dark);
-      font-size: 20px;
-      cursor: pointer;
-      transition: all 0.2s;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .carousel-nav button:hover:not(:disabled) {
-      background: var(--primary);
-      color: var(--white);
-      border-color: var(--primary);
-    }
-
-    .carousel-nav button:disabled {
-      opacity: 0.3;
-      cursor: not-allowed;
-    }
-
-    .carousel-indicators {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-top: 32px;
-    }
-
-    .indicator {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--border);
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      transition: all 0.2s;
-    }
-
-    .indicator.active {
-      background: var(--primary);
-      width: 24px;
-      border-radius: 4px;
-    }
-
-    /* Features Grid */
-    .features-grid {
+    form {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
-      margin-top: 48px;
-    }
-
-    .feature-card {
+      max-width: 25rem;
+      gap: .75rem;
+      margin-inline: auto;
+      padding: 2rem 1.5rem;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: #fff;
+      box-shadow: 0 20px 48px #363aae2e;
       text-align: center;
-      padding: 24px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      transition: all 0.2s;
     }
 
-    .feature-card:hover {
-      border-color: var(--primary);
+    form h2 {
+      margin: 0;
+      font-size: 1.6rem;
     }
 
-    .feature-card h3 {
-      font-size: 18px;
-      font-weight: 600;
-      margin-bottom: 12px;
-      color: var(--text-dark);
-    }
-
-    .feature-card p {
-      font-size: 15px;
+    form p {
+      margin: 0 0 .5rem;
       line-height: 1.6;
-      color: var(--text-gray);
     }
 
-    /* Why Accountability Section */
-    .info-card {
-      background: var(--bg-light);
-      padding: 48px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-
-    .info-card h3 {
-      font-size: 24px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      color: var(--text-dark);
-    }
-
-    .info-card p {
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--text-gray);
-      margin-bottom: 16px;
-    }
-
-    .info-card ul {
-      list-style: none;
-      padding: 0;
-    }
-
-    .info-card ul li {
-      font-size: 16px;
-      line-height: 1.7;
-      color: var(--text-gray);
-      padding: 8px 0;
-      padding-left: 28px;
-      position: relative;
-    }
-
-    .info-card ul li:before {
-      content: "•";
-      position: absolute;
-      left: 8px;
-      color: var(--primary);
-      font-weight: bold;
-      font-size: 20px;
-    }
-
-    /* CTA Section */
-    .cta-section {
-      background: var(--bg-light);
-      padding: 80px 48px;
-      text-align: center;
-      border-top: 1px solid var(--border);
-    }
-
-    .cta-section h2 {
-      font-size: 36px;
-      font-weight: 700;
-      margin-bottom: 16px;
-      color: var(--text-dark);
-    }
-
-    .cta-section p {
-      font-size: 18px;
-      color: var(--text-gray);
-      margin-bottom: 32px;
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 48px;
-      color: var(--text-light);
-      font-size: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* Mobile Responsive */
-    @media (max-width: 768px) {
-      header {
-        padding: 20px 24px;
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 48px;
-        padding: 48px 24px;
-      }
-
-      .hero-content h1 {
-        font-size: 36px;
-      }
-
-      .section {
-        padding: 60px 24px;
-      }
-
-      .carousel-step.active {
-        grid-template-columns: 1fr;
-        padding: 32px 24px;
-      }
-
-      .carousel-nav.prev {
-        left: 8px;
-      }
-
-      .carousel-nav.next {
-        right: 8px;
-      }
-
-      .carousel-nav button {
-        width: 40px;
-        height: 40px;
-        font-size: 18px;
-      }
-
-      .features-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-      }
-
-      .info-card {
-        padding: 32px 24px;
-      }
-
-      .cta-section {
-        padding: 60px 24px;
-      }
-    }
-
-    /* FAQ Section */
-    .faq-grid {
+    label {
       display: grid;
-      gap: 16px;
-      max-width: 800px;
-      margin: 0 auto;
+      gap: .25rem;
     }
 
-    .faq-item {
-      background: var(--white);
-      border: 1px solid var(--border);
+    input,
+    select,
+    textarea,
+    form button,
+    .cta {
+      width: 100%;
+      border: 1px solid var(--line);
       border-radius: 12px;
-      overflow: hidden;
-      transition: all 0.2s;
+      background: var(--panel);
+      color: var(--ink);
+      font: inherit;
+      font-size: 1rem;
     }
 
-    .faq-item:hover {
-      border-color: var(--primary);
-    }
-
-    .faq-question {
-      padding: 20px 24px;
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text-dark);
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: none;
-    }
-
-    .faq-question:hover {
-      color: var(--primary);
-    }
-
-    .faq-icon {
-      font-size: 20px;
-      transition: transform 0.3s;
-    }
-
-    .faq-item.active .faq-icon {
-      transform: rotate(180deg);
-    }
-
-    .faq-answer {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease;
-      padding: 0 24px;
-      color: var(--text-gray);
-      line-height: 1.7;
-    }
-
-    .faq-item.active .faq-answer {
-      max-height: 500px;
-      padding: 0 24px 20px 24px;
-    }
-
-    /* Feedback Section */
-    .feedback-card {
-      max-width: 600px;
-      margin: 0 auto;
-      background: var(--white);
-      padding: 32px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+    input,
+    select,
+    form button {
+      height: 3.25rem;
+      padding: .6rem .8rem;
     }
 
     textarea {
-      width: 100%;
-      min-height: 120px;
-      padding: 12px 16px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 15px;
-      font-family: inherit;
+      min-height: 6rem;
+      padding: .6rem .8rem;
       resize: vertical;
-      transition: border-color 0.2s;
     }
 
-    textarea:focus {
-      outline: none;
-      border-color: var(--primary);
+    form button {
+      margin-top: .25rem;
+      border: 0;
+      border-radius: 99px;
+      background: var(--main);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    #feedback-msg {
-      margin-top: 12px;
-      font-size: 14px;
-      font-weight: 500;
-      text-align: center;
+    form button:hover,
+    .cta:hover {
+      background: var(--deep);
+    }
+
+    form button:disabled {
+      cursor: wait;
+      opacity: .7;
+    }
+
+    #msg {
+      min-height: 1.8em;
+      margin: .75rem 0;
+    }
+
+    .shot {
+      display: grid;
+      width: min(100%, 15rem);
+      aspect-ratio: 9 / 16;
+      place-items: center;
+      margin: 1rem auto;
+      border: 2px dashed #a9aefb;
+      border-radius: 24px;
+      background: #e6e8ff;
+      color: var(--soft);
+      object-fit: cover;
+    }
+
+    img.shot {
+      border-style: solid;
+    }
+
+    ol {
+      padding: 0;
+      counter-reset: n;
+      list-style: none;
+    }
+
+    li {
+      margin-block: 1rem;
+      padding: 1.25rem;
+      border-radius: 20px;
+      background: var(--panel);
+      counter-increment: n;
+      text-align: start;
+    }
+
+    li::before {
+      display: block;
+      color: var(--main);
+      content: "0" counter(n);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    li b {
+      display: block;
+    }
+
+    .cta {
+      display: inline-block;
+      width: auto;
+      margin-top: 2.5rem;
+      padding: .7rem 2rem;
+      border: 0;
+      border-radius: 99px;
+      background: var(--main);
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    [dir="rtl"] input[type="tel"]:not(:placeholder-shown) {
+      direction: ltr;
+      text-align: right;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--deep);
+      outline-offset: 2px;
     }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="logo">Eldaem</div>
-    <a href="https://app.eldaem.com" class="header-cta">Launch App →</a>
-  </header>
-
-  <!-- Hero Section with Form -->
-  <section class="hero">
-    <div class="hero-content">
-      <h1>Achieve Your Goals with Accountability Partners</h1>
-      <p>Join focused communities, track progress together, and stay motivated through shared commitment. Make this your most consistent year yet.</p>
-      <a href="https://app.eldaem.com" class="cta-button">Start Your Journey →</a>
+  <main>
+    <div class="topline">
+      <div class="brand" data-en="Al-Daem" data-ar="الداعم">Al-Daem</div>
+      <nav class="language-switch" aria-label="Language">
+        <button type="button" data-language="en" aria-label="English" aria-pressed="true">EN</button>
+        <button type="button" data-language="ar" aria-label="العربية" aria-pressed="false">عربي</button>
+      </nav>
+    </div>
+    <div class="badge" data-en="Coming soon · Waiting list open" data-ar="التطبيق قريبًا · قائمة الانتظار مفتوحة">Coming soon · Waiting list open</div>
+    <h1 data-en="Small and steady beats big and occasional" data-ar="قليل دائم خير من كثير منقطع">Small and steady beats big and occasional</h1>
+    <p data-en="Reading - Journaling - Workout: choose one goal, with a group that shares it." data-ar="قراءة - تدوين - تمارين: اختار هدف واحد مع مجموعة تشاركك نفس الهدف">Reading - Journaling - Workout: choose one goal, with a group that shares it.</p>
+    <div class="chips">
+      <span data-en="Reading" data-ar="قراءة" style="background:#d9f0fd;color:#0c5f87">Reading</span>
+      <span data-en="Journaling" data-ar="تدوين" style="background:#fff1cf;color:#8a5100">Journaling</span>
+      <span data-en="Workout" data-ar="تمارين" style="background:#dbf5e8;color:#0b6541">Workout</span>
     </div>
 
-    <div class="form-card">
-      <h3>Get Updates & Early Access</h3>
-      <p>Join our newsletter for success stories and tips</p>
-      <form id="newsletter-form">
-        <div class="form-group">
-          <label for="email">Email Address *</label>
-          <input type="email" id="email" name="email" placeholder="your@email.com" required />
-        </div>
-        <div class="form-group">
-          <label for="whatsapp">WhatsApp <span class="optional">(optional)</span></label>
-          <input type="tel" id="whatsapp" name="whatsapp" placeholder="+1234567890" />
-        </div>
-        <button type="submit">Subscribe Now</button>
-      </form>
-      <p id="newsletter-msg" style="display:none;"></p>
-    </div>
-  </section>
+    <form id="f">
+      <h2 id="join" data-en="Join the waiting list" data-ar="انضم لقائمة الانتظار">Join the waiting list</h2>
+      <p data-en="The app isn’t out yet. Sign up and we’ll send you the link as soon as it launches." data-ar="التطبيق لسه ما نزلش. سجّل وهنبعت لك الرابط أول ما ينزل.">The app isn’t out yet. Sign up and we’ll send you the link as soon as it launches.</p>
+      <input name="name" required autocomplete="name" placeholder="Your name" aria-label="Your name" data-placeholder-en="Your name" data-placeholder-ar="اسمك">
+      <input name="email" type="email" required autocomplete="email" placeholder="Your email" aria-label="Your email" data-placeholder-en="Your email" data-placeholder-ar="ايميلك">
+      <input name="whatsapp" required type="tel" autocomplete="tel" pattern="\+[0-9 ]{8,18}" title="Start with + and your country code" placeholder="WhatsApp: + country code and number" aria-label="WhatsApp: + country code and number" data-placeholder-en="WhatsApp: + country code and number" data-placeholder-ar="واتساب: + كود الدولة ثم الرقم" data-title-en="Start with + and your country code" data-title-ar="اكتب الرقم مبدوءًا بعلامة + وكود الدولة">
+      <select name="goal" required aria-label="Choose a goal" data-aria-en="Choose a goal" data-aria-ar="اختار هدف">
+        <option value="" data-en="Choose a goal" data-ar="اختار هدف">Choose a goal</option>
+        <option value="reading" data-en="Reading" data-ar="قراءة">Reading</option>
+        <option value="journaling" data-en="Journaling" data-ar="تدوين">Journaling</option>
+        <option value="workout" data-en="Workout" data-ar="تمارين">Workout</option>
+      </select>
+      <button type="submit" data-en="Send" data-ar="إرسال">Send</button>
+    </form>
 
-  <!-- How It Works Section -->
-  <section class="section">
-    <div class="section-header">
-      <h2>How Eldaem Works</h2>
-      <p>Simple steps to start achieving your goals with community support</p>
-    </div>
+    <form id="q" hidden>
+      <p><b data-en="You're on the list. Welcome to Al-Daem." data-ar="تم تسجيلك، أهلًا بيك في الداعم.">You're on the list. Welcome to Al-Daem.</b><br><span data-en="We'll send you the app link as soon as it's released." data-ar="هنبعت لك رابط التطبيق أول ما يصدر.">We'll send you the app link as soon as it's released.</span></p>
+      <input type="hidden" name="email">
+      <label for="help"><span data-en="What would you most like Al-Daem to help you with? (optional)" data-ar="إيه أكتر حاجة تحب الداعم يساعدك فيها؟ (اختياري)">What would you most like Al-Daem to help you with? (optional)</span>
+        <textarea id="help" name="help" rows="3" maxlength="2000"></textarea>
+      </label>
+      <button type="submit" data-en="Send" data-ar="إرسال">Send</button>
+    </form>
+    <p id="msg" role="status" aria-live="polite"></p>
 
-    <div class="carousel-wrapper">
-      <div class="carousel-nav prev">
-        <button id="prev-btn" disabled>←</button>
-      </div>
+    <h2 data-en="How Al-Daem helps" data-ar="إزاي الداعم هيساعدك؟">How Al-Daem helps</h2>
+    <!-- replace with: <img class="shot" src="app.png" alt="App screenshot"> -->
+    <div class="shot" data-en="App screenshot" data-ar="صورة التطبيق">App screenshot</div>
+    <ol>
+      <li><b data-en="Choose one goal" data-ar="اختار هدف واحد">Choose one goal</b><span data-en="Give it your energy, and you’ll see the effect for yourself." data-ar="عشان توجّه ليه طاقتك، وانت هتشوف التأثير بنفسك.">Give it your energy, and you’ll see the effect for yourself.</span></li>
+      <li><b data-en="Focus sessions" data-ar="جلسات التركيز">Focus sessions</b><span data-en="Start and encourage others, or maybe they’ll encourage you, but quietly." data-ar="ابدأ وشجّع غيرك، أو يمكن هما يشجعوك، لكن بهدوء.">Start and encourage others, or maybe they’ll encourage you, but quietly.</span></li>
+      <li><b data-en="Want to share more?" data-ar="تحب تشارك أكتر؟">Want to share more?</b><span data-en="Pick a question and answer it. No debates and no wasted time (promise)." data-ar="اختار سؤال وجاوب عليه، مفيش نقاشات ولا تضييع وقت (وعد).">Pick a question and answer it. No debates and no wasted time (promise).</span></li>
+    </ol>
 
-      <div class="carousel-container">
-        <div class="carousel-step active" data-step="1">
-          <div class="step-content">
-            <h3>1. Join a Group</h3>
-            <p>Browse public accountability groups or create your own. Find like-minded people working on similar goals — fitness, learning, habits, or any personal challenge you want to tackle together.</p>
-          </div>
-          <div class="step-image-container">
-            <img src="images/screenshot1.png" class="step-image" alt="Join a group" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="step-image-placeholder" style="display:none;">📱</div>
-          </div>
-        </div>
+    <h2 data-en="No pressure, no challenges" data-ar="من غير ضغط ولا تحديات">No pressure, no challenges</h2>
+    <p data-en="No races, challenges or comparisons. You can stop, go slowly or come back. What matters is that you keep going and start from where you left off." data-ar="بدون سباقات وتحديات ومقارنات، تقدر توقف، تقدر تمشي بالراحة، تقدر ترجع، المهم تستمر وتبدأ من مكان ما وقفت.">No races, challenges or comparisons. You can stop, go slowly or come back. What matters is that you keep going and start from where you left off.</p>
 
-        <div class="carousel-step" data-step="2">
-          <div class="step-content">
-            <h3>2. Fill Your Profile</h3>
-            <p>Complete your profile with your goal and commitment level. This helps your group understand your journey and support you better.</p>
-          </div>
-          <div class="step-image-container">
-            <img src="images/screenshot2.png" class="step-image" alt="Fill profile" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="step-image-placeholder" style="display:none;">✏️</div>
-          </div>
-        </div>
-
-        <div class="carousel-step" data-step="3">
-          <div class="step-content">
-            <h3>3. Choose Your Schedule</h3>
-            <p>Join instantly and start today, or schedule your start date. Set check-in times that work for your routine.</p>
-          </div>
-          <div class="step-image-container">
-            <img src="images/screenshot3.png" class="step-image" alt="Choose schedule" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="step-image-placeholder" style="display:none;">📅</div>
-          </div>
-        </div>
-
-        <div class="carousel-step" data-step="4">
-          <div class="step-content">
-            <h3>4. Vote & Reflect</h3>
-            <p>Log your daily progress with a simple yes/no vote. Add reflections about what went well and challenges faced. Build your consistency streak!</p>
-          </div>
-          <div class="step-image-container">
-            <img src="images/screenshot1.png" class="step-image" alt="Vote and reflect" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="step-image-placeholder" style="display:none;">✅</div>
-          </div>
-        </div>
-
-        <div class="carousel-step" data-step="5">
-          <div class="step-content">
-            <h3>5. Engage with Community</h3>
-            <p>React to others' updates with encouragement. View the public group feed to see everyone's progress. Celebrate wins and stay motivated together.</p>
-          </div>
-          <div class="step-image-container">
-            <img src="images/screenshot2.png" class="step-image" alt="Community engagement" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-            <div class="step-image-placeholder" style="display:none;">💬</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="carousel-nav next">
-        <button id="next-btn">→</button>
-      </div>
-
-      <div class="carousel-indicators">
-        <button class="indicator active" data-step="1"></button>
-        <button class="indicator" data-step="2"></button>
-        <button class="indicator" data-step="3"></button>
-        <button class="indicator" data-step="4"></button>
-        <button class="indicator" data-step="5"></button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Combined Features Section -->
-  <section class="section" style="background: var(--bg-light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
-    <div class="section-header">
-      <h2>Why Choose Eldaem?</h2>
-      <p>Everything you need to stay accountable and achieve your goals</p>
-    </div>
-
-    <div class="features-grid">
-      <div class="feature-card">
-        <h3>🧘 Minimal & Calm</h3>
-        <p>A focused, peaceful space designed for consistency, not distraction.</p>
-      </div>
-      <div class="feature-card">
-        <h3>🤝 Supportive Community</h3>
-        <p>Join people who share goals like yours in a judgment-free zone.</p>
-      </div>
-      <div class="feature-card">
-        <h3>📊 Track Your Streak</h3>
-        <p>Visual progress tracking keeps you motivated week after week.</p>
-      </div>
-      <div class="feature-card">
-        <h3>🔒 Private or Public</h3>
-        <p>Choose your comfort level with private or public groups.</p>
-      </div>
-      <div class="feature-card">
-        <h3>⚡ Quick Check-Ins</h3>
-        <p>Daily updates take seconds. Just vote and optionally reflect.</p>
-      </div>
-      <div class="feature-card">
-        <h3>🎉 Celebrate Together</h3>
-        <p>Milestones and achievements are celebrated with your community.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Why Accountability Works -->
-  <section class="section">
-    <div class="info-card">
-      <h3>Why Accountability Works</h3>
-      <p>Research shows that sharing your goals with others dramatically increases your success rate. When you commit publicly and report progress regularly, you're 65% more likely to achieve your objectives.</p>
-      <p>Eldaem creates a supportive environment where:</p>
-      <ul>
-        <li>Your peers expect updates, creating positive social pressure</li>
-        <li>Small daily actions compound into major transformations</li>
-        <li>Celebrating progress releases dopamine, reinforcing good habits</li>
-        <li>Shared struggles normalize challenges and reduce giving up</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- FAQ Section -->
-  <section class="section" style="background: var(--bg-light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
-    <div class="section-header">
-      <h2>Frequently Asked Questions</h2>
-      <p>Everything you need to know about Eldaem</p>
-    </div>
-
-    <div class="faq-grid">
-      <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">
-          <span>How does Eldaem work?</span>
-          <span class="faq-icon">▼</span>
-        </div>
-        <div class="faq-answer">
-          Eldaem helps you achieve your goals through accountability. You join or create a group focused on a specific goal, check in daily with simple yes/no votes, share reflections, and support others in your community. The social commitment and regular check-ins dramatically increase your success rate.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">
-          <span>Is Eldaem free to use?</span>
-          <span class="faq-icon">▼</span>
-        </div>
-        <div class="faq-answer">
-          Yes! Eldaem offers a free tier that includes joining public groups, daily check-ins, and community features. Premium features like private groups and advanced analytics are available with paid plans.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">
-          <span>Can I join multiple groups?</span>
-          <span class="faq-icon">▼</span>
-        </div>
-        <div class="faq-answer">
-          Absolutely! You can join as many groups as you want. Many users track multiple goals simultaneously - like fitness, learning a language, and building a side project - each in their own dedicated group.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">
-          <span>What if I miss a day?</span>
-          <span class="faq-icon">▼</span>
-        </div>
-        <div class="faq-answer">
-          Don't worry! Eldaem is designed to support your journey, not punish imperfection. If you miss a day, your streak resets, but all your progress and history remain. You can start fresh the next day with the same supportive community backing you.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">
-          <span>How do I create my own group?</span>
-          <span class="faq-icon">▼</span>
-        </div>
-        <div class="faq-answer">
-          Creating a group is simple! In the app, tap "Create Group", set your goal and description, choose whether it's public or private, and set check-in schedules. You can invite friends directly or let people discover your public group.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">
-          <span>Is my data private and secure?</span>
-          <span class="faq-icon">▼</span>
-        </div>
-        <div class="faq-answer">
-          Yes! We take privacy seriously. Your personal reflections are only visible to your group members. We use industry-standard encryption and never sell your data. You can delete your account and all associated data at any time.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">
-          <span>What types of goals work best on Eldaem?</span>
-          <span class="faq-icon">▼</span>
-        </div>
-        <div class="faq-answer">
-          Eldaem works great for any goal that benefits from daily or regular practice: fitness routines, learning skills, creative projects, habit formation, professional development, and personal growth. The key is consistency, which accountability makes much easier.
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <div class="faq-question" onclick="toggleFaq(this)">
-          <span>Can I use Eldaem on mobile and desktop?</span>
-          <span class="faq-icon">▼</span>
-        </div>
-        <div class="faq-answer">
-          Yes! Eldaem is a responsive web app that works seamlessly on all devices - phones, tablets, and desktop computers. Check in from wherever you are, whenever it's convenient.
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Feedback Section -->
-  <section class="section">
-    <div class="section-header">
-      <h2>We'd Love Your Feedback</h2>
-      <p>Help us improve Eldaem by sharing your thoughts</p>
-    </div>
-
-    <div class="feedback-card">
-      <form id="feedback-form">
-        <div class="form-group">
-          <label for="feedback-email">Email Address *</label>
-          <input type="email" id="feedback-email" name="email" placeholder="your@email.com" required />
-        </div>
-        <div class="form-group">
-          <label for="feedback-type">Feedback Type</label>
-          <select id="feedback-type" name="type" style="width: 100%; padding: 12px 16px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; font-family: inherit;">
-            <option value="suggestion">Suggestion</option>
-            <option value="bug">Bug Report</option>
-            <option value="question">Question</option>
-            <option value="other">Other</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label for="feedback-message">Your Feedback *</label>
-          <textarea id="feedback-message" name="message" placeholder="Tell us what's on your mind..." required></textarea>
-        </div>
-        <button type="submit">Send Feedback</button>
-      </form>
-      <p id="feedback-msg" style="display:none;"></p>
-    </div>
-  </section>
-
-  <!-- CTA Section -->
-  <section class="cta-section">
-    <h2>Ready to Transform Your Goals into Reality?</h2>
-    <p>Join thousands already achieving their goals with Eldaem</p>
-    <a href="https://app.eldaem.com" class="cta-button">Launch Eldaem App →</a>
-  </section>
-
-  <footer>
-    © 2025 Eldaem – All rights reserved<br>
-    Your accountability partner for achieving any goal
-  </footer>
+    <h2 data-en="Why we’re building Al-Daem" data-ar="ليه بنبني الداعم؟">Why we’re building Al-Daem</h2>
+    <p data-en="Starting is easy; keeping going is the hard part. We want a calm place that helps you come back and continue, without guilt." data-ar="لأن البداية سهلة والاستمرار هو الصعب. عايزين مكان هادي يساعدك ترجع وتكمّل من غير ما تحس بالذنب.">Starting is easy; keeping going is the hard part. We want a calm place that helps you come back and continue, without guilt.</p>
+    <a class="cta" href="#join" data-en="Sign up to get the app" data-ar="سجّل عشان يوصلك التطبيق">Sign up to get the app</a>
+  </main>
 
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-app.js';
-    import { getFirestore, collection, addDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
+    import { addDoc, collection, getFirestore, serverTimestamp } from 'https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore.js';
 
-    // Firebase config
     const firebaseConfig = {
       apiKey: "AIzaSyDr2XSTmdtMA1LD8UEv39HVYuZTf8AAbHo",
       authDomain: "timeisnow-b3923.firebaseapp.com",
@@ -904,153 +349,127 @@
       measurementId: "G-TBKYVW61SD"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    const db = getFirestore(initializeApp(firebaseConfig));
+    const signupForm = document.getElementById('f');
+    const followupForm = document.getElementById('q');
+    const message = document.getElementById('msg');
+    let currentLang = 'en';
 
-    // Carousel functionality
-    let currentStep = 1;
-    const totalSteps = 5;
-
-    function updateCarousel() {
-      document.querySelectorAll('.carousel-step').forEach(step => {
-        step.classList.remove('active');
-      });
-      
-      document.querySelector(`.carousel-step[data-step="${currentStep}"]`).classList.add('active');
-      
-      document.querySelectorAll('.indicator').forEach(indicator => {
-        indicator.classList.remove('active');
-      });
-      document.querySelector(`.indicator[data-step="${currentStep}"]`).classList.add('active');
-      
-      document.getElementById('prev-btn').disabled = currentStep === 1;
-      document.getElementById('next-btn').disabled = currentStep === totalSteps;
+    function showMessage(text, isError = false) {
+      message.textContent = text;
+      message.style.color = isError ? '#b42318' : 'var(--deep)';
     }
 
-    document.getElementById('next-btn').addEventListener('click', () => {
-      if (currentStep < totalSteps) {
-        currentStep++;
-        updateCarousel();
-      }
-    });
+    document.querySelectorAll('[data-language]').forEach((button) => {
+      button.addEventListener('click', () => {
+        currentLang = button.dataset.language;
+        const isArabic = currentLang === 'ar';
+        document.documentElement.lang = currentLang;
+        document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+        document.title = isArabic ? 'الداعم | قائمة الانتظار' : 'Al-Daem | Waiting list';
 
-    document.getElementById('prev-btn').addEventListener('click', () => {
-      if (currentStep > 1) {
-        currentStep--;
-        updateCarousel();
-      }
-    });
-
-    document.querySelectorAll('.indicator').forEach(indicator => {
-      indicator.addEventListener('click', () => {
-        currentStep = parseInt(indicator.getAttribute('data-step'));
-        updateCarousel();
+        document.querySelectorAll('[data-en][data-ar]').forEach((element) => {
+          element.textContent = element.getAttribute(`data-${currentLang}`);
+        });
+        document.querySelectorAll('[data-placeholder-en]').forEach((input) => {
+          input.placeholder = input.getAttribute(`data-placeholder-${currentLang}`);
+          input.setAttribute('aria-label', input.placeholder);
+          const title = input.getAttribute(`data-title-${currentLang}`);
+          if (title) input.title = title;
+        });
+        document.querySelectorAll('[data-aria-en]').forEach((element) => {
+          element.setAttribute('aria-label', element.getAttribute(`data-aria-${currentLang}`));
+        });
+        document.querySelectorAll('[data-language]').forEach((languageButton) => {
+          languageButton.setAttribute('aria-pressed', String(languageButton === button));
+        });
       });
     });
 
-    // Newsletter form submission
-    document.getElementById('newsletter-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const emailInput = e.target.email;
-      const whatsappInput = e.target.whatsapp;
-      const email = (emailInput.value || '').trim();
-      const whatsapp = (whatsappInput.value || '').trim();
-      const msg = document.getElementById('newsletter-msg');
-      msg.style.display = 'none';
-      
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        msg.style.color = '#ef4444';
-        msg.textContent = 'Please enter a valid email address.';
-        msg.style.display = 'block';
-        return;
-      }
+    signupForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const submitButton = signupForm.querySelector('button[type="submit"]');
+      const formData = new FormData(signupForm);
+      const email = formData.get('email').trim();
+      const whatsapp = formData.get('whatsapp').trim();
+      const data = {
+        name: formData.get('name').trim(),
+        email,
+        goal: formData.get('goal'),
+        language: currentLang,
+        createdAt: serverTimestamp()
+      };
+
+      if (whatsapp) data.whatsapp = whatsapp;
+      submitButton.disabled = true;
+      showMessage(currentLang === 'en' ? 'Sending…' : 'جارٍ الإرسال…');
 
       try {
-        const data = { 
-          email: email, 
-          createdAt: serverTimestamp() 
-        };
-        
-        if (whatsapp) {
-          data.whatsapp = whatsapp;
-        }
-
         await addDoc(collection(db, 'newsletter'), data);
-        msg.style.color = '#10b981';
-        msg.textContent = '🎉 Thanks for subscribing!';
-        msg.style.display = 'block';
-        e.target.reset();
-      } catch (err) {
-        console.error('Error adding subscriber:', err);
-        msg.style.color = '#ef4444';
-        msg.textContent = 'Failed to subscribe. Please try again.';
-        msg.style.display = 'block';
+        followupForm.elements.email.value = email;
+        signupForm.hidden = true;
+        followupForm.hidden = false;
+        showMessage('');
+        followupForm.querySelector('textarea').focus();
+      } catch (error) {
+        console.error('Error adding waiting-list subscriber:', error);
+        showMessage(
+          currentLang === 'en'
+            ? 'That didn’t send. Check your connection and try again.'
+            : 'الإرسال لم ينجح. تأكد من الإنترنت وحاول تاني.',
+          true
+        );
+      } finally {
+        submitButton.disabled = false;
       }
     });
 
-    // Feedback form submission
-    document.getElementById('feedback-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const emailInput = e.target.email;
-      const typeInput = e.target.type;
-      const messageInput = e.target.message;
-      const email = (emailInput.value || '').trim();
-      const type = typeInput.value;
-      const message = (messageInput.value || '').trim();
-      const msg = document.getElementById('feedback-msg');
-      msg.style.display = 'none';
-      
-      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        msg.style.color = '#ef4444';
-        msg.textContent = 'Please enter a valid email address.';
-        msg.style.display = 'block';
+    followupForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const submitButton = followupForm.querySelector('button[type="submit"]');
+      const email = followupForm.elements.email.value;
+      const help = followupForm.elements.help.value.trim();
+
+      if (!help) {
+        followupForm.hidden = true;
+        showMessage(currentLang === 'en' ? 'Thanks for joining the list.' : 'شكرًا لانضمامك لقائمة الانتظار.');
         return;
       }
 
-      if (!message || message.length < 10) {
-        msg.style.color = '#ef4444';
-        msg.textContent = 'Please provide more detailed feedback (at least 10 characters).';
-        msg.style.display = 'block';
+      if (help.length < 10) {
+        showMessage(
+          currentLang === 'en'
+            ? 'Please write at least 10 characters, or leave this optional field blank.'
+            : 'اكتب 10 أحرف على الأقل، أو اترك الحقل الاختياري فارغًا.',
+          true
+        );
         return;
       }
+
+      submitButton.disabled = true;
+      showMessage(currentLang === 'en' ? 'Sending…' : 'جارٍ الإرسال…');
 
       try {
         await addDoc(collection(db, 'feedback'), {
-          email: email,
-          type: type,
-          message: message,
+          email,
+          type: 'launch_interest',
+          message: help,
           createdAt: serverTimestamp()
         });
-        msg.style.color = '#10b981';
-        msg.textContent = '🎉 Thank you for your feedback! We appreciate it.';
-        msg.style.display = 'block';
-        e.target.reset();
-      } catch (err) {
-        console.error('Error submitting feedback:', err);
-        msg.style.color = '#ef4444';
-        msg.textContent = 'Failed to submit feedback. Please try again.';
-        msg.style.display = 'block';
+        followupForm.hidden = true;
+        showMessage(currentLang === 'en' ? 'Thanks for sharing.' : 'شكرًا لمشاركتك.');
+      } catch (error) {
+        console.error('Error submitting waiting-list follow-up:', error);
+        showMessage(
+          currentLang === 'en'
+            ? 'That didn’t send. Check your connection and try again.'
+            : 'الإرسال لم ينجح. تأكد من الإنترنت وحاول تاني.',
+          true
+        );
+      } finally {
+        submitButton.disabled = false;
       }
     });
   </script>
-
-  <script>
-    // FAQ toggle function
-    function toggleFaq(element) {
-      const faqItem = element.parentElement;
-      const wasActive = faqItem.classList.contains('active');
-      
-      // Close all FAQs
-      document.querySelectorAll('.faq-item').forEach(item => {
-        item.classList.remove('active');
-      });
-      
-      // Open clicked FAQ if it wasn't active
-      if (!wasActive) {
-        faqItem.classList.add('active');
-      }
-    }
-  </script>
-
 </body>
 </html>
